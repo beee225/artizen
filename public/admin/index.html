@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Artizen Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#f7d9c6;--bg2:#f2b9a8;--bg3:#e9a3b0;--tx:#3a1410;--tx2:#7d5a52;--ac:#8a2328;--dk:#4B1017;
+--glass:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.28));--glass2:rgba(255,255,255,.35);--edge:rgba(255,255,255,.75);--bd:rgba(120,29,34,.14);
+--shadow:0 10px 34px rgba(90,20,30,.16);--okb:rgba(31,107,58,.14);--ok:#1b6a3a;--badb:rgba(164,40,31,.14);--bad:#a4281f;--warnb:rgba(190,120,0,.16);--warn:#8a5a00;--inp:rgba(255,255,255,.65)}
+@media(prefers-color-scheme:dark){:root{--bg1:#1a0b0e;--bg2:#2b1018;--bg3:#3a1220;--tx:#f8e8de;--tx2:#c9aaa0;--ac:#f0969b;--dk:#ffd9d2;
+--glass:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));--glass2:rgba(255,255,255,.07);--edge:rgba(255,255,255,.22);--bd:rgba(255,220,200,.14);--shadow:0 12px 40px rgba(0,0,0,.45);--okb:rgba(120,220,150,.14);--ok:#8fdba6;--badb:rgba(255,130,120,.15);--bad:#ff9d94;--warnb:rgba(243,199,103,.15);--warn:#f3c767;--inp:rgba(255,255,255,.08)}}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg1)}
+body{min-height:100vh;color:var(--tx);font:400 14px/1.5 'DM Sans',system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+background:radial-gradient(60% 50% at 12% 8%,var(--bg3),transparent 70%),radial-gradient(55% 50% at 92% 12%,var(--bg2),transparent 70%),radial-gradient(60% 60% at 50% 105%,var(--bg3),transparent 70%),var(--bg1);background-attachment:fixed}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;color:var(--dk);letter-spacing:.01em}h2{font-size:1.9rem}
+nav{position:sticky;top:10px;z-index:10;margin:10px 14px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 12px;border-radius:22px;
+background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px 0 var(--edge);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%)}
+nav b{font:700 1.35rem 'Cormorant Garamond',serif;letter-spacing:.12em;color:var(--dk);margin-right:8px}
+nav b::after{content:"v23";font:700 .55rem 'DM Sans';letter-spacing:.08em;margin-left:6px;padding:2px 7px;border-radius:99px;color:#fff;background:linear-gradient(180deg,#b3343a,#6d1a20);vertical-align:middle}
+nav a{padding:.42rem .95rem;border-radius:99px;color:var(--tx);text-decoration:none;font-weight:500;transition:.2s}nav a:hover{background:var(--glass2)}
+nav a.on{color:#fff;background:linear-gradient(180deg,#b3343a,#6d1a20);box-shadow:0 4px 14px rgba(138,35,40,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+main{max-width:1180px;margin:auto;padding:18px 14px 40px}
+.card{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow),inset 0 1px 0 var(--edge);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);pointer-events:none;border-radius:24px 24px 0 0}
+.card>*{position:relative}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--edge);border-radius:20px;padding:12px 16px;box-shadow:var(--shadow),inset 0 1px 0 var(--edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.stat::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(179,52,58,.28),transparent 70%)}
+.stat span{display:block;font-size:.72rem;color:var(--tx2);letter-spacing:.03em}.stat b{font:700 1.75rem 'Cormorant Garamond',serif;background:linear-gradient(180deg,var(--dk),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+button,.btn{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.35);background:linear-gradient(180deg,#b3343a 0%,#8a2328 48%,#6d1a20 100%);color:#fff;padding:.5rem 1.1rem;border-radius:99px;font:600 .82rem 'DM Sans';cursor:pointer;text-decoration:none;display:inline-block;
+box-shadow:0 6px 16px rgba(138,35,40,.35),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s,box-shadow .15s}
+button::after,.btn::after{content:"";position:absolute;left:8%;right:8%;top:2px;height:42%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none}
+button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(138,35,40,.42),inset 0 1px 0 rgba(255,255,255,.5)}button:active{transform:translateY(0)}
+button.g,.btn.g{background:var(--glass2);color:var(--ac);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge);backdrop-filter:blur(10px)}button.g::after{display:none}button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{padding:.5rem .75rem;border:1px solid var(--edge);border-radius:14px;background:var(--inp);color:var(--tx);font:inherit;max-width:100%;box-shadow:inset 0 1px 3px rgba(60,10,15,.1);backdrop-filter:blur(8px);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(179,52,58,.2)}
+label{font-size:.74rem;color:var(--tx2);display:block}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap;vertical-align:top}th{color:var(--tx2);font-weight:500;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+tr.l{cursor:pointer;transition:background .15s}tr.l:hover{background:var(--glass2)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.66rem;font-weight:700;letter-spacing:.03em;background:var(--glass2);color:var(--dk);border:1px solid var(--edge)}.ok{background:var(--okb)!important;color:var(--ok)!important}.bad{background:var(--badb)!important;color:var(--bad)!important}.warn{background:var(--warnb)!important;color:var(--warn)!important}
+.muted{color:var(--tx2)}.ph img{width:76px;height:76px;object-fit:cover;border-radius:14px;margin:4px 6px 0 0;border:1px solid var(--edge)}
+a{color:var(--ac)}
+#login{max-width:380px;margin:11vh auto;padding:28px 24px}#login h2{text-align:center}#login input{width:100%;margin:4px 0 12px}
+#gbtn{display:flex;justify-content:center;margin:14px 0 4px;min-height:44px}.or{display:flex;align-items:center;gap:10px;color:var(--tx2);font-size:.75rem;margin:10px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--bd)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--glass);color:var(--tx);border:1px solid var(--edge);padding:.65rem 1.2rem;border-radius:99px;display:none;z-index:20;max-width:90%;box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-weight:500}
+</style></head><body>
+<div id="app"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),TK='az_admin';
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=p=>'₹'+(p/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0});
+const say=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',4500)};
+async function api(p,o={}){
+  const r=await fetch('/api/admin'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(localStorage.getItem(TK)||'')},body:o.body?JSON.stringify(o.body):undefined});
+  let j={};try{j=await r.json()}catch{}
+  if(r.status===401){localStorage.removeItem(TK);login();throw Error('Please sign in')}
+  if(!r.ok)throw Error(j.error||(j.details?Object.values(j.details).flat().join(', '):'Request failed'));return j}
+const pc=s=>/FULLY|CAPTURED|DELIVERED|PARTIALLY_PAID/.test(s)?'ok':/FAIL|REVIEW|CANCEL|REJECT/.test(s)?'bad':/PENDING|CREATED|REFUND|QUOTED|SUBMITTED/.test(s)?'warn':'';
+const pill=s=>`<span class="pill ${pc(s)}">${esc(String(s).replace(/_/g,' '))}</span>`;
+const dt=d=>d?new Date(d).toLocaleString('en-IN'):'—';
+const TABS=[['dash','Dashboard'],['orders','Orders'],['payments','Payments'],['products','Products'],['customers','Customers'],['settings','Settings']];
+let since=new Date(0).toISOString(),route='dash',arg=null,poll=null;
+
+const loadGIS=()=>window.google&&google.accounts&&google.accounts.id?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
+async function googleLogin(credential){try{const r=await fetch('/api/admin/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential})});const j=await r.json();if(!r.ok)throw Error(j.error||'Google sign-in failed');localStorage.setItem(TK,j.token);start()}catch(x){say(x.message)}}
+async function setupGoogle(){const box=$('#gbtn');if(!box)return;try{const c=await (await fetch('/api/config')).json();if(!c.googleClientId){box.innerHTML='<span class="muted" style="font-size:.75rem">Google sign-in is not configured on this server.</span>';return}
+ await loadGIS();google.accounts.id.initialize({client_id:c.googleClientId,callback:r=>googleLogin(r.credential)});google.accounts.id.renderButton(box,{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',width:300})}catch{box.innerHTML='<span class="muted" style="font-size:.75rem">Google sign-in unavailable right now.</span>'}}
+function login(){clearInterval(poll);$('#app').innerHTML=`<div id="login" class="card"><h2>Artizen Admin</h2><p class="muted" style="margin:4px 0 6px;text-align:center">Authorised staff only.</p><div id="gbtn"></div><div class="or">or sign in with email</div><form id="lf"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button style="width:100%">Sign in</button></form><p class="muted" style="margin-top:12px;font-size:.72rem;text-align:center">Google sign-in only works for Google accounts that an owner has already added as an admin.</p></div>`;
+ setupGoogle();
+ $('#lf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));try{const r=await fetch('/api/admin/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!r.ok)throw Error(j.error||'Login failed');localStorage.setItem(TK,j.token);start()}catch(x){say(x.message)}}}
+function shell(h){$('#app').innerHTML=`<nav><b>ART i ZEN</b>${TABS.map(t=>`<a href="#${t[0]}" class="${route===t[0]||(route==='order'&&t[0]==='orders')?'on':''}">${t[1]}</a>`).join('')}<span style="flex:1"></span><button class="g" id="out">Sign out</button></nav><main>${h}</main>`;$('#out').onclick=()=>{localStorage.removeItem(TK);login()}}
+async function go(){
+  const [r,a]=(location.hash.slice(1)||'dash').split('/');route=r;arg=a;
+  try{({dash,orders,order:orderView,payments,products,customers,settings}[r]||dash)()}catch(e){say(e.message)}}
+window.onhashchange=go;
+
+async function dash(){const [d,s,o]=await Promise.all([api('/dashboard'),api('/payments/summary'),api('/orders?page=1')]);
+ shell(`<h2>Dashboard</h2><div class="grid" style="margin:10px 0">
+ <div class="stat"><span>New orders today</span><b>${d.newToday}</b></div><div class="stat"><span>Awaiting quotation</span><b>${d.awaitingQuote}</b></div><div class="stat"><span>Customers</span><b>${d.customers}</b></div>
+ <div class="stat"><span>Total quoted</span><b>${rs(s.totalQuoted)}</b></div><div class="stat"><span>Advance collected</span><b>${rs(s.advanceCollected)}</b></div><div class="stat"><span>Balance collected</span><b>${rs(s.balanceCollected)}</b></div>
+ <div class="stat"><span>Outstanding</span><b>${rs(s.outstanding)}</b></div><div class="stat"><span>Failed payments</span><b>${s.failedPayments}</b></div><div class="stat"><span>Needs review</span><b>${s.needsReview}</b></div></div>
+ <div class="card"><h3>Orders by status</h3><div class="row" style="margin-top:8px">${Object.entries(d.byStatus).map(([k,v])=>`${pill(k)} <b>${v}</b>`).join(' &nbsp; ')||'<span class="muted">No orders yet.</span>'}</div></div>
+ <div class="card"><h3>Latest orders</h3>${olist(o.rows.slice(0,8))}</div>`)}
+const olist=rows=>rows.length?`<div class="tw"><table><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Order</th><th>Payment</th><th>Placed</th></tr>${rows.map(o=>`<tr class="l" onclick="location.hash='order/${esc(o.code)}'"><td><b>${esc(o.code)}</b></td><td>${esc(o.user.name)}<br><span class="muted">${esc(o.user.phone||'')}</span></td><td>${o.items.map(i=>esc(i.nameSnapshot)+' ×'+i.quantity).join(', ').slice(0,60)}</td><td>${o.totalAmount?rs(o.totalAmount):'—'}</td><td>${pill(o.orderStatus)}</td><td>${pill(o.paymentStatus)}</td><td>${dt(o.createdAt)}</td></tr>`).join('')}</table></div>`:'<p class="muted">No orders.</p>';
+let of={q:'',status:'',paymentStatus:''};
+async function orders(){const qs=new URLSearchParams(Object.entries(of).filter(([,v])=>v)).toString();const r=await api('/orders?'+qs);
+ shell(`<div class="row sp"><h2>Orders</h2><div class="row"><label>Search<input id="fq" value="${esc(of.q)}" placeholder="ART-… / name / email"></label><label>Order status<select id="fs"><option value="">All</option>${['SUBMITTED','QUOTED','QUOTE_REJECTED','CONFIRMED','PREPARING','READY_FOR_DISPATCH','DISPATCHED','DELIVERED','CANCELLED'].map(s=>`<option ${of.status===s?'selected':''}>${s}</option>`).join('')}</select></label><label>Payment<select id="fp"><option value="">All</option>${['UNPAID','ADVANCE_PENDING','PARTIALLY_PAID','BALANCE_PENDING','FULLY_PAID','PAYMENT_FAILED','REFUND_PENDING','PARTIALLY_REFUNDED','REFUNDED'].map(s=>`<option ${of.paymentStatus===s?'selected':''}>${s}</option>`).join('')}</select></label></div></div><div class="card" style="margin-top:10px">${olist(r.rows)}<p class="muted" style="margin-top:8px">${r.total} order(s)</p></div>`);
+ $('#fq').onchange=e=>{of.q=e.target.value;orders()};$('#fs').onchange=e=>{of.status=e.target.value;orders()};$('#fp').onchange=e=>{of.paymentStatus=e.target.value;orders()}}
+
+async function orderView(){const o=await api('/orders/'+encodeURIComponent(arg)),q=o.quotations||[],cur=q.find(x=>x.id===o.currentQuotationId);
+ const paid=o.advancePaid+o.balancePaid,canQuote=['SUBMITTED','QUOTED','QUOTE_REJECTED'].includes(o.orderStatus)&&!paid;
+ const NEXT={CONFIRMED:['PREPARING','CANCELLED'],PREPARING:['READY_FOR_DISPATCH'],READY_FOR_DISPATCH:['DISPATCHED'],DISPATCHED:['DELIVERED'],SUBMITTED:['CANCELLED'],QUOTED:['CANCELLED'],QUOTE_REJECTED:['CANCELLED']}[o.orderStatus]||[];
+ const a=o.address;
+ shell(`<div class="row sp"><h2>Order ${esc(o.code)}</h2><span>${pill(o.orderStatus)} ${pill(o.paymentStatus)}</span></div>
+ <div class="card"><h3>Customer</h3><p><b>${esc(o.user.name)}</b> · ${esc(o.user.email)} · ${esc(o.user.phone||'no phone')}</p>${a?`<p class="muted">${esc(a.line1)}, ${esc(a.city)} ${esc(a.pincode)}</p>`:'<p class="muted">Pickup</p>'}${o.requiredDate?`<p class="muted">Required by ${new Date(o.requiredDate).toLocaleDateString('en-IN')} · ${o.fulfilment}</p>`:''}${o.notes?`<p>Notes: ${esc(o.notes)}</p>`:''}</div>
+ <div class="card"><h3>Items &amp; customization</h3>${o.items.map(i=>`<div style="margin:8px 0"><b>${esc(i.nameSnapshot)}</b>${i.variant?' ('+esc(i.variant)+')':''} × ${i.quantity}${i.unitPriceSnapshot?' · '+rs(i.unitPriceSnapshot):''}${i.customization?`<div class="muted">${esc(i.customization.message||'')} ${esc(i.customization.notes||'')}</div><div class="ph">${(i.customization.photoUrls||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt=""></a>`).join('')}</div>`:''}</div>`).join('')}</div>
+ <div class="card"><h3>Quotation</h3>${cur?`<p>Current: v${cur.version} · ${rs(cur.totalAmount)} · advance ${cur.advancePercentage}% · ${pill(cur.status)}${cur.rejectReason?` <span class="muted">Customer: ${esc(cur.rejectReason)}</span>`:''}</p>`:'<p class="muted">No quotation sent yet.</p>'}
+ ${canQuote?`<form id="qf" class="row" style="margin-top:10px"><label>Final price (₹)<input name="r" type="number" min="1" step="0.01" required style="width:130px"></label><label>Advance %<input name="p" type="number" min="1" max="100" value="${o.advancePercentage}" style="width:80px"></label><label>Balance due<select name="m"><option value="BEFORE_DISPATCH">Before dispatch</option><option value="BEFORE_PREPARATION">Before preparation</option><option value="ON_DELIVERY">On delivery</option></select></label><label>Note to customer<input name="n" style="width:220px"></label><button>${cur?'Send revised quotation':'Send quotation'}</button></form>`:'<p class="muted">Quotation is locked once approved or paid.</p>'}</div>
+ <div class="card"><h3>Payments</h3><div class="grid"><div class="stat"><span>Approved total</span><b>${o.quotationApprovedAt?rs(o.totalAmount):'—'}</b></div><div class="stat"><span>Advance</span><b>${rs(o.advanceAmount)}</b></div><div class="stat"><span>Paid</span><b>${rs(paid)}</b></div><div class="stat"><span>Outstanding</span><b>${o.quotationApprovedAt?rs(Math.max(0,o.totalAmount-paid)):'—'}</b></div></div>
+ <div class="tw" style="margin-top:10px"><table><tr><th>Date</th><th>Type</th><th>Amount</th><th>Method</th><th>Payment ID</th><th>Status</th></tr>${o.payments.map(p=>`<tr><td>${dt(p.paidAt||p.createdAt)}</td><td>${p.paymentType}</td><td>${rs(p.amount)}</td><td>${esc(p.paymentMethod||'—')}</td><td>${esc(p.razorpayPaymentId||p.razorpayOrderId)}</td><td>${pill(p.paymentStatus)}</td></tr>`).join('')||'<tr><td colspan=6 class="muted">None</td></tr>'}</table></div></div>
+ <div class="card"><h3>Actions</h3><div class="row">${NEXT.map(s=>`<button data-st="${s}" class="${s==='CANCELLED'?'g':''}">${s.replace(/_/g,' ')}</button>`).join('')||'<span class="muted">No further status changes.</span>'}</div>
+ <div class="row" style="margin-top:10px"><span class="muted">WhatsApp:</span>${[['quote','Quotation'],['advreq','Advance request'],['advok','Advance paid'],['prep','Preparing'],['balreq','Balance request'],['full','Fully paid'],['disp','Dispatched']].map(k=>`<button class="g" data-wa="${k[0]}">${k[1]}</button>`).join('')}</div></div>`);
+ const f=$('#qf');if(f)f.onsubmit=async e=>{e.preventDefault();const d=new FormData(f);try{await api(`/orders/${o.code}/quotation`,{method:'POST',body:{totalAmount:Math.round(parseFloat(d.get('r'))*100),advancePercentage:+d.get('p'),balanceMilestone:d.get('m'),note:d.get('n')||undefined}});say('Quotation sent. The customer sees it now.');orderView()}catch(x){say(x.message)}};
+ document.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{if(b.dataset.st==='CANCELLED'&&!confirm('Cancel this order?'))return;try{await api(`/orders/${o.code}/status`,{method:'PATCH',body:{status:b.dataset.st}});orderView()}catch(x){say(x.message)}});
+ document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=async()=>{try{const r=await api(`/orders/${o.code}/whatsapp?kind=${b.dataset.wa}`);window.open(r.url,'_blank','noopener')}catch(x){say(x.message)}})}
+
+let pf={status:'',order:''};
+async function payments(){const qs=new URLSearchParams(Object.entries(pf).filter(([,v])=>v)).toString();const [r,s]=await Promise.all([api('/payments?'+qs),api('/payments/summary')]);
+ shell(`<div class="row sp"><h2>Payments</h2><div class="row"><label>Order ID<input id="po" value="${esc(pf.order)}" style="width:120px"></label><label>Status<select id="ps"><option value="">All</option>${['CREATED','CAPTURED','FAILED','REVIEW','REFUNDED'].map(x=>`<option ${pf.status===x?'selected':''}>${x}</option>`).join('')}</select></label><button id="rec" class="g">Reconcile with Razorpay</button></div></div>
+ <div class="grid" style="margin:10px 0"><div class="stat"><span>Advance collected</span><b>${rs(s.advanceCollected)}</b></div><div class="stat"><span>Balance collected</span><b>${rs(s.balanceCollected)}</b></div><div class="stat"><span>Outstanding</span><b>${rs(s.outstanding)}</b></div><div class="stat"><span>Refunded</span><b>${rs(s.refunded)}</b></div></div>
+ <div class="card tw"><table><tr><th>Date</th><th>Order</th><th>Customer</th><th>Type</th><th>Amount</th><th>Razorpay order</th><th>Payment ID</th><th>Status</th><th></th></tr>${r.rows.map(p=>`<tr><td>${dt(p.paidAt||p.createdAt)}</td><td><a href="#order/${esc(p.order.code)}">${esc(p.order.code)}</a></td><td>${esc(p.order.user.name)}</td><td>${p.paymentType}</td><td>${rs(p.amount)}</td><td>${esc(p.razorpayOrderId)}</td><td>${esc(p.razorpayPaymentId||'—')}</td><td>${pill(p.paymentStatus)}${p.failureReason?`<br><span class="muted">${esc(p.failureReason)}</span>`:''}</td><td>${p.paymentStatus==='CAPTURED'?`<button class="g" data-rf="${p.id}" data-amt="${p.amount-p.refundedAmount}">Refund</button>`:''}</td></tr>`).join('')||'<tr><td colspan=9 class="muted">No transactions</td></tr>'}</table></div>`);
+ $('#po').onchange=e=>{pf.order=e.target.value;payments()};$('#ps').onchange=e=>{pf.status=e.target.value;payments()};
+ $('#rec').onclick=async()=>{try{const x=await api('/payments/reconcile',{method:'POST',body:{}});say(`Checked ${x.checked}, settled ${x.fixed}`);payments()}catch(e){say(e.message)}};
+ document.querySelectorAll('[data-rf]').forEach(b=>b.onclick=async()=>{if(!confirm(`Refund ${rs(+b.dataset.amt)} via Razorpay?`))return;try{await api(`/payments/${b.dataset.rf}/refund`,{method:'POST',body:{}});say('Refund requested. Status updates when Razorpay confirms.');payments()}catch(e){say(e.message)}})}
+
+async function products(){const [cats,prods]=await Promise.all([api('/categories'),api('/products')]);
+ shell(`<h2>Products</h2><div class="card"><h3>Categories</h3><div class="row" style="margin:8px 0">${cats.map(c=>`<span class="pill">${esc(c.name)} (${c._count.products})</span>`).join('')||'<span class="muted">None yet</span>'}</div><form id="cf" class="row"><input name="name" placeholder="New category" required><button>Add category</button></form></div>
+ <div class="card"><h3>Add product</h3><form id="pf" class="row"><label>Category<select name="categoryId" required>${cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label><label>Name<input name="name" required></label><label>Price mode<select name="priceMode"><option>FIXED</option><option>FROM</option><option>QUOTE</option></select></label><label>Price (₹)<input name="price" type="number" min="0" step="0.01" style="width:110px"></label><label>Photo upload by customer<select name="up"><option value="0">No</option><option value="1">Yes</option></select></label><button>Add product</button></form></div>
+ <div class="card tw"><table><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Active</th><th>Image</th></tr>${prods.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category.name)}</td><td>${p.priceMode==='QUOTE'?'Quote':rs(p.price||0)}</td><td>${p.inventory?.trackStock?p.inventory.quantity:'—'}</td><td><button class="g" data-tg="${p.id}" data-a="${p.isActive}">${p.isActive?'Active':'Hidden'}</button></td><td><input type="file" accept="image/*" data-img="${p.id}">${p.images.length?`<span class="muted"> ${p.images.length} img</span>`:''}</td></tr>`).join('')}</table></div>`);
+ $('#cf').onsubmit=async e=>{e.preventDefault();try{await api('/categories',{method:'POST',body:{name:new FormData(e.target).get('name')}});products()}catch(x){say(x.message)}};
+ $('#pf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),pr=d.get('price');try{await api('/products',{method:'POST',body:{categoryId:d.get('categoryId'),name:d.get('name'),priceMode:d.get('priceMode'),price:pr?Math.round(parseFloat(pr)*100):null,allowPhotoUpload:d.get('up')==='1'}});products()}catch(x){say(x.message)}};
+ document.querySelectorAll('[data-tg]').forEach(b=>b.onclick=async()=>{try{await api('/products/'+b.dataset.tg,{method:'PATCH',body:{isActive:b.dataset.a!=='true'}});products()}catch(x){say(x.message)}});
+ document.querySelectorAll('[data-img]').forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;const fd=new FormData();fd.append('file',f);try{const r=await fetch('/api/admin/uploads',{method:'POST',headers:{Authorization:'Bearer '+localStorage.getItem(TK)},body:fd});const j=await r.json();if(!r.ok)throw Error(j.error);await api(`/products/${i.dataset.img}/images`,{method:'POST',body:{url:j.url,publicId:j.publicId}});say('Image added');products()}catch(x){say(x.message)}})}
+
+async function customers(){const c=await api('/customers');shell(`<h2>Customers</h2><div class="card tw"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Joined</th><th>Access</th></tr>${c.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.phone||'')}</td><td>${u._count.orders}</td><td>${dt(u.createdAt)}</td><td><button class="g" data-u="${u.id}" data-a="${u.isActive}">${u.isActive?'Active · block':'Blocked · allow'}</button></td></tr>`).join('')}</table></div>`);
+ document.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{await api('/customers/'+b.dataset.u,{method:'PATCH',body:{isActive:b.dataset.a!=='true'}});customers()}catch(x){say(x.message)}})}
+async function settings(){const s=await api('/settings');shell(`<h2>Settings</h2><div class="card"><h3>Payments</h3><form id="sf" class="row"><label>Default advance %<input name="p" type="number" min="1" max="100" value="${s.defaultAdvancePercent}" style="width:100px"></label><button>Save</button></form><p class="muted" style="margin-top:8px">Applies to new quotations. You can still set a different % on each order.</p></div>`);
+ $('#sf').onsubmit=async e=>{e.preventDefault();try{await api('/settings',{method:'PUT',body:{defaultAdvancePercent:+new FormData(e.target).get('p')}});say('Saved')}catch(x){say(x.message)}}}
+
+/* near-real-time sync with customer actions: poll for changes, refresh the current view */
+function start(){go();clearInterval(poll);poll=setInterval(async()=>{if(document.hidden||!localStorage.getItem(TK))return;try{const r=await api('/orders/changes?since='+encodeURIComponent(since));since=r.now;if(r.orders.length&&['dash','orders','order','payments'].includes(route)&&!document.activeElement?.matches('input,select,textarea')){go();if(r.orders.length)say('Order updates received')}}catch{}},12000)}
+localStorage.getItem(TK)?start():login();
+</script></body></html>

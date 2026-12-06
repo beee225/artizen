@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: artizen
+    runtime: node
+    plan: free            # free plan sleeps when idle; use "starter" for always-on
+    buildCommand: npm ci && npm run build
+    startCommand: npx prisma migrate deploy && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: DEFAULT_ADVANCE_PERCENT, value: "30" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: APP_URL, sync: false }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: ADMIN_JWT_SECRET, generateValue: true }
+      - { key: RAZORPAY_KEY_ID, sync: false }
+      - { key: RAZORPAY_KEY_SECRET, sync: false }
+      - { key: RAZORPAY_WEBHOOK_SECRET, sync: false }
+      - { key: CLOUDINARY_CLOUD_NAME, sync: false }
+      - { key: CLOUDINARY_API_KEY, sync: false }
+      - { key: CLOUDINARY_API_SECRET, sync: false }
+      - { key: GOOGLE_CLIENT_ID, sync: false }
